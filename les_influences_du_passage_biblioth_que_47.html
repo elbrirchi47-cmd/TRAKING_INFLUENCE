@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les influences du passage bibliothèque 47</title>
+    <!-- Chargement de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Police Inter et JetBrains Mono pour la télémétrie -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        cyber: {
+                            950: '#030712',
+                            900: '#081020',
+                            800: '#0f1b33',
+                            700: '#1a2b4c',
+                            cyan: '#06b6d4',
+                            emerald: '#10b981',
+                            violet: '#8b5cf6',
+                            amber: '#f59e0b',
+                            rose: '#f43f5e'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Styles personnalisés pour le cockpit de télémétrie quantique */
+        body {
+            background-color: #030712;
+            color: #e2e8f0;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(139, 92, 246, 0.08) 0%, transparent 40%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        }
+
+        /* Barre de défilement discrète */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 27, 51, 0.5);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(6, 182, 212, 0.4);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(6, 182, 212, 0.8);
+        }
+
+        /* Filtres de modélisation vidéo en direct */
+        .video-style-original { filter: none; }
+        .video-style-matrice { filter: contrast(1.45) brightness(1.05) sepia(1) hue-rotate(115deg) saturate(2.8); }
+        .video-style-hologramme { filter: contrast(1.3) brightness(1.15) sepia(1) hue-rotate(165deg) saturate(3.2) drop-shadow(0 0 8px rgba(6,182,212,0.5)); }
+        .video-style-thermique { filter: contrast(1.6) saturate(4) hue-rotate(250deg) invert(0.1); }
+        .video-style-inversion { filter: invert(0.92) contrast(1.3) hue-rotate(180deg); }
+        .video-style-cinetique { filter: grayscale(0.4) contrast(1.8) brightness(0.95) drop-shadow(0 0 6px rgba(139,92,246,0.6)); }
+
+        /* Effet scanline léger sur le viewport */
+        .scanlines::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.14),
+                rgba(0, 0, 0, 0.14) 1px,
+                transparent 1px,
+                transparent 3px
+            );
+            pointer-events: none;
+            z-index: 15;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- En-tête du cockpit -->
+    <header class="sticky top-0 z-40 border-b border-cyan-500/20 bg-cyber-950/85 backdrop-blur-md">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500/20 to-violet-600/20 border border-cyan-400/40 shadow-lg shadow-cyan-500/10">
+                    <span class="absolute inline-flex h-3 w-3 top-1 right-1 rounded-full bg-emerald-400 opacity-75 animate-ping"></span>
+                    <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
+                    <svg class="w-5 h-5 text-cyan-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v18m9-9H3m15.364-6.364L5.636 18.364m0-12.728l12.728 12.728"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                        Les influences du passage <span class="text-cyan-400 font-mono text-sm sm:text-base px-2 py-0.5 rounded-md bg-cyan-500/10 border border-cyan-500/30">bibliothèque 47</span>
+                    </h1>
+                    <p class="text-xs text-slate-400 font-mono">COCKPIT DE TÉLÉMÉTRIE QUANTIQUE • FLUX CONTINU • BIBLIOTHÈQUE 70 000 • 77 000 SCOUTS</p>
+                </div>
+            </div>
+
+            <!-- Indicateurs rapides d'état -->
+            <div class="flex flex-wrap items-center gap-2 sm:gap-4 text-xs font-mono">
+                <div class="px-3 py-1.5 rounded-lg bg-cyber-900 border border-emerald-500/30 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="text-slate-400">STATUT:</span>
+                    <span class="text-emerald-300 font-semibold">EN CONTINU</span>
+                </div>
+                <div class="px-3 py-1.5 rounded-lg bg-cyber-900 border border-cyan-500/30 flex items-center gap-2">
+                    <span class="text-slate-400">SPIN GLOBAL:</span>
+                    <span id="header-spin" class="text-cyan-300 font-bold">--</span>
+                </div>
+                <div class="px-3 py-1.5 rounded-lg bg-cyber-900 border border-violet-500/30 flex items-center gap-2">
+                    <span class="text-slate-400">LATENCE:</span>
+                    <span id="header-latency" class="text-violet-300 font-bold">0.00 ms</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Notification Toast (remplace alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Contenu principal -->
+    <main class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 xl:grid-cols-12 gap-5">
+
+        <!-- COLONNE GAUCHE & CENTRALE : Grand lecteur vidéo + Tracking + Styles + Matrice -->
+        <section class="xl:col-span-8 flex flex-col gap-5">
+
+            <!-- Carte Vidéo Principale & Calque Canvas de Tracking -->
+            <div class="rounded-2xl bg-cyber-900/90 border border-cyan-500/25 shadow-2xl shadow-black/50 overflow-hidden backdrop-blur-sm">
+                <!-- Barre de titre vidéo & contrôles source -->
+                <div class="px-4 py-3 border-b border-slate-800/80 flex flex-wrap items-center justify-between gap-3 bg-cyber-800/40">
+                    <div class="flex items-center gap-2.5">
+                        <span class="px-2 py-0.5 text-[11px] font-mono font-semibold rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-ping"></span>
+                            LIVE TRACKING
+                        </span>
+                        <h2 class="text-sm sm:text-base font-semibold text-white">Influences du passeur — Flux Principal</h2>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <label for="video-file-input" class="cursor-pointer inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-200 text-xs font-medium transition active:scale-95">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                            </svg>
+                            Sélectionner video_1.mp4
+                        </label>
+                        <input id="video-file-input" type="file" accept="video/*" class="hidden">
+
+                        <button id="toggle-tracking-btn" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 text-xs font-medium transition active:scale-95">
+                            Tracking : ACTIF
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Zone Viewport Vidéo + Canvas de secours + Canvas de Tracking -->
+                <div id="video-viewport" class="relative w-full aspect-video bg-black overflow-hidden scanlines">
+                    <!-- Canvas de secours animé (affiché si video_1.mp4 n'est pas chargé) -->
+                    <canvas id="fallback-canvas" class="absolute inset-0 w-full h-full object-cover z-0"></canvas>
+
+                    <!-- Lecteur vidéo HTML5 -->
+                    <video id="main-video" class="absolute inset-0 w-full h-full object-contain z-10 video-style-original transition-all duration-300 opacity-0" src="video_1.mp4" autoplay loop muted playsinline controls></video>
+
+                    <!-- Calque HTML5 Canvas transparent pour le tracking direct -->
+                    <canvas id="tracking-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
+
+                    <!-- Badge source en haut à gauche -->
+                    <div class="absolute top-3 left-3 z-30 pointer-events-none flex flex-col gap-1">
+                        <div id="video-source-badge" class="px-2.5 py-1 rounded-lg bg-black/70 border border-amber-400/40 text-amber-300 text-[11px] font-mono backdrop-blur-sm">
+                            SOURCE : Simulation visuelle active (chargez video_1.mp4)
+                        </div>
+                        <div class="px-2.5 py-1 rounded-lg bg-black/60 border border-cyan-500/30 text-cyan-200 text-[11px] font-mono backdrop-blur-sm">
+                            COORD. TÉLÉPORTATION : <span id="hud-coords">X: 000.0 | Y: 000.0 | Z: 47.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sélecteur de styles de modélisation vidéo en direct -->
+                <div class="px-4 py-3 border-t border-slate-800/80 bg-cyber-950/60 flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">Modélisation vidéo :</span>
+                    <div id="style-selector" class="flex flex-wrap gap-1.5">
+                        <button data-style="original" class="style-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/30 transition">Original</button>
+                        <button data-style="matrice" class="style-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-cyber-800 text-slate-300 hover:bg-cyber-700 border border-slate-700 transition">Matrice Cyber</button>
+                        <button data-style="hologramme" class="style-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-cyber-800 text-slate-300 hover:bg-cyber-700 border border-slate-700 transition">Hologramme Quantique</button>
+                        <button data-style="thermique" class="style-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-cyber-800 text-slate-300 hover:bg-cyber-700 border border-slate-700 transition">Vision Thermique</button>
+                        <button data-style="inversion" class="style-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-cyber-800 text-slate-300 hover:bg-cyber-700 border border-slate-700 transition">Inversion Spectrale</button>
+                        <button data-style="cinetique" class="style-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-cyber-800 text-slate-300 hover:bg-cyber-700 border border-slate-700 transition">Flux Cinétique</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bibliothèque de 70 000 influences de passage & Matrice d'influence -->
+            <div class="rounded-2xl bg-cyber-900/90 border border-cyan-500/20 p-4 sm:p-5 flex flex-col gap-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-base font-semibold text-white flex items-center gap-2">
+                            Bibliothèque de 70 000 influences de passage
+                            <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">ALÉATOIRE & DIFFÉRENTIELLE</span>
+                        </h2>
+                        <p class="text-xs text-slate-400">Calcul continu des passages de téléportation, facteurs de circulation et matrice d'influence génératrice.</p>
+                    </div>
+
+                    <!-- Recherche rapide par index -->
+                    <div class="flex items-center gap-2">
+                        <input id="lib-search-input" type="number" min="1" max="70000" placeholder="Index (1 - 70000)" class="w-40 px-3 py-1.5 rounded-xl bg-cyber-950 border border-slate-700 focus:border-cyan-400 focus:outline-none text-xs font-mono text-white">
+                        <button id="lib-search-btn" class="px-3 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-medium transition active:scale-95">Inspecter</button>
+                    </div>
+                </div>
+
+                <!-- Résultat d'inspection rapide -->
+                <div id="lib-inspect-result" class="hidden rounded-xl bg-cyber-950/90 border border-cyan-500/40 p-3 font-mono text-xs grid grid-cols-2 sm:grid-cols-5 gap-3"></div>
+
+                <!-- Grille : Matrice d'influence 4x4 + Flux continu -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                    <!-- Matrice d'influence -->
+                    <div class="lg:col-span-5 rounded-xl bg-cyber-950/80 border border-slate-800 p-3.5 flex flex-col justify-between">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-mono text-cyan-300 font-semibold">MATRICE D'INFLUENCE (4×4)</span>
+                            <span id="matrix-gen-id" class="text-[11px] font-mono text-slate-400">CYCLE #0</span>
+                        </div>
+                        <div id="influence-matrix-grid" class="grid grid-cols-4 gap-1.5 font-mono text-[11px] text-center"></div>
+                        <div class="mt-3 pt-2 border-t border-slate-800 flex items-center justify-between text-xs font-mono">
+                            <span class="text-slate-400">Cote Spin Génératrice :</span>
+                            <span id="matrix-spin-value" class="text-emerald-400 font-bold">--</span>
+                        </div>
+                    </div>
+
+                    <!-- Flux continu des influences actives -->
+                    <div class="lg:col-span-7 rounded-xl bg-cyber-950/80 border border-slate-800 p-3.5 overflow-hidden">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-mono text-slate-300 font-semibold">FLUX ACTIF (70 000 ENTRÉES STRUCTURÉES)</span>
+                            <span class="text-[11px] font-mono text-emerald-400">● Calcul différentiel live</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left font-mono text-[11px]">
+                                <thead class="text-slate-500 border-b border-slate-800">
+                                    <tr>
+                                        <th class="py-1.5 pr-2">ID</th>
+                                        <th class="py-1.5 pr-2">Passage Téléport.</th>
+                                        <th class="py-1.5 pr-2">Circulation</th>
+                                        <th class="py-1.5 pr-2">Différentiel (Δ)</th>
+                                        <th class="py-1.5 text-right">Cote Spin</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="influences-stream-body" class="divide-y divide-slate-800/60 text-slate-200"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COLONNE DROITE : Compte Cloud, Test sans latence, 77 000 Scouts & Téléchargements -->
+        <aside class="xl:col-span-4 flex flex-col gap-5">
+
+            <!-- Panneau Compte Cloud & Téléchargements -->
+            <div class="rounded-2xl bg-gradient-to-b from-cyber-900 to-cyber-950 border border-cyan-500/30 p-4 sm:p-5 shadow-xl flex flex-col gap-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+                        </svg>
+                        <h2 class="text-base font-semibold text-white">Compte Cloud</h2>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">SYNC CONTINUE</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5 font-mono text-xs">
+                    <div class="col-span-2 rounded-xl bg-black/40 border border-slate-800 p-3 flex items-center justify-between">
+                        <span class="text-slate-400">ID Unique :</span>
+                        <span id="cloud-uid" class="text-cyan-300 font-bold tracking-wide">CLD-47-000000</span>
+                    </div>
+                    <div class="rounded-xl bg-black/40 border border-slate-800 p-3">
+                        <div class="text-slate-400 text-[10px] mb-1">SOLDE TOTAL SPIN</div>
+                        <div id="cloud-spin-total" class="text-lg font-bold text-emerald-400">0.00</div>
+                    </div>
+                    <div class="rounded-xl bg-black/40 border border-slate-800 p-3">
+                        <div class="text-slate-400 text-[10px] mb-1">ENTRÉES COMBINÉES</div>
+                        <div id="cloud-combined-count" class="text-lg font-bold text-violet-300">70 000</div>
+                    </div>
+                </div>
+
+                <!-- Boutons de téléchargement réels -->
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                    <button id="download-json-btn" class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold shadow-lg shadow-cyan-900/40 transition active:scale-95">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                        </svg>
+                        Exporter .JSON
+                    </button>
+                    <button id="download-csv-btn" class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold shadow-lg shadow-violet-900/40 transition active:scale-95">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        Exporter .CSV
+                    </button>
+                </div>
+            </div>
+
+            <!-- Module Test sans latence -->
+            <div class="rounded-2xl bg-cyber-900/90 border border-violet-500/25 p-4 sm:p-5 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-sm font-semibold text-white">Test sans latence (Moteur Matrice)</h2>
+                    <span id="latency-badge" class="font-mono text-xs text-emerald-400 font-bold">0.000 ms</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2 font-mono text-[11px]">
+                    <div class="rounded-lg bg-cyber-950 border border-slate-800 p-2 text-center">
+                        <div class="text-slate-500">MICROSEC</div>
+                        <div id="latency-us" class="text-cyan-300 font-bold">-- µs</div>
+                    </div>
+                    <div class="rounded-lg bg-cyber-950 border border-slate-800 p-2 text-center">
+                        <div class="text-slate-500">STABILITÉ</div>
+                        <div id="latency-stability" class="text-emerald-400 font-bold">99.9%</div>
+                    </div>
+                    <div class="rounded-lg bg-cyber-950 border border-slate-800 p-2 text-center">
+                        <div class="text-slate-500">OPS/SEC</div>
+                        <div id="latency-ops" class="text-violet-300 font-bold">--</div>
+                    </div>
+                </div>
+                <!-- Barre graphique de stabilité -->
+                <div class="w-full h-2.5 bg-cyber-950 rounded-full overflow-hidden border border-slate-800">
+                    <div id="latency-bar" class="h-full bg-gradient-to-r from-emerald-500 via-cyan-400 to-violet-500 transition-all duration-300" style="width: 98%;"></div>
+                </div>
+            </div>
+
+            <!-- Système de 77 000 Scouts Internationaux -->
+            <div class="rounded-2xl bg-cyber-900/90 border border-cyan-500/20 p-4 sm:p-5 flex-1 flex flex-col gap-3 min-h-[340px]">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-sm font-semibold text-white">77 000 Scouts Internationaux</h2>
+                        <p class="text-[11px] text-slate-400">Échanges automatisés en continu</p>
+                    </div>
+                    <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">AUTO-EXCHANGE</span>
+                </div>
+
+                <!-- Compteurs connectés / déconnectés -->
+                <div class="grid grid-cols-2 gap-2 font-mono text-xs">
+                    <div class="rounded-xl bg-emerald-950/30 border border-emerald-500/30 p-2.5 flex items-center justify-between">
+                        <span class="text-emerald-300 flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            Connectés
+                        </span>
+                        <span id="scouts-online" class="font-bold text-white">--</span>
+                    </div>
+                    <div class="rounded-xl bg-slate-900/80 border border-slate-700 p-2.5 flex items-center justify-between">
+                        <span class="text-slate-400 flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-slate-500"></span>
+                            Déconnectés
+                        </span>
+                        <span id="scouts-offline" class="font-bold text-slate-300">--</span>
+                    </div>
+                </div>
+
+                <!-- Journal d'échanges automatisé -->
+                <div class="flex-1 rounded-xl bg-cyber-950 border border-slate-800 p-2.5 overflow-hidden flex flex-col">
+                    <div class="text-[10px] font-mono text-slate-500 uppercase pb-1.5 border-b border-slate-800 mb-1.5 flex justify-between">
+                        <span>Journal des échanges</span>
+                        <span id="exchange-total-count">0 paquets</span>
+                    </div>
+                    <div id="scouts-log" class="flex-1 overflow-y-auto space-y-1.5 pr-1 font-mono text-[11px] max-h-[280px]"></div>
+                </div>
+            </div>
+
+        </aside>
+    </main>
+
+    <footer class="border-t border-slate-800/80 bg-cyber-950/80 py-3 px-4 text-center text-[11px] font-mono text-slate-500">
+        Les influences du passage bibliothèque 47 • Moteur quantique sans latence • 70 000 Influences • 77 000 Scouts Internationaux
+    </footer>
+
+    <!-- LOGIQUE COMPLÈTE DE L'APPLICATION -->
+    <script>
+        (function () {
+            'use strict';
+
+            // --- CONFIGURATION & ÉTAT GLOBAL ---
+            const TOTAL_INFLUENCES = 70000;
+            const TOTAL_SCOUTS = 77000;
+            const CLOUD_UID = 'CLD-47-' + Math.floor(100000 + Math.random() * 899999);
+            const COUNTRIES = [
+                { code: 'FR', name: 'France' }, { code: 'JP', name: 'Japon' },
+                { code: 'US', name: 'USA' }, { code: 'DE', name: 'Allemagne' },
+                { code: 'BR', name: 'Brésil' }, { code: 'MA', name: 'Maroc' },
+                { code: 'CA', name: 'Canada' }, { code: 'CH', name: 'Suisse' },
+                { code: 'SN', name: 'Sénégal' }, { code: 'SG', name: 'Singapour' },
+                { code: 'GB', name: 'Royaume-Uni' }, { code: 'KR', name: 'Corée du Sud' },
+                { code: 'ES', name: 'Espagne' }, { code: 'IT', name: 'Italie' }
+            ];
+
+            let state = {
+                trackingEnabled: true,
+                videoLoaded: false,
+                cycle: 0,
+                cloudSpinTotal: 47000.0,
+                combinedEntries: TOTAL_INFLUENCES,
+                exchangeCount: 0,
+                scoutsOnline: 42318,
+                recentExchanges: [],
+                currentMatrix: new Float32Array(16),
+                lastLatencyMs: 0.012
+            };
+
+            // Stockage haute performance via TypedArrays pour les 70 000 influences
+            const influenceTeleport = new Float32Array(TOTAL_INFLUENCES);
+            const influenceCirculation = new Float32Array(TOTAL_INFLUENCES);
+            const influenceDiff = new Float32Array(TOTAL_INFLUENCES);
+            const influenceSpin = new Float32Array(TOTAL_INFLUENCES);
+
+            // Initialisation structurée, aléatoire et différentielle des 70 000 influences
+            function initInfluenceLibrary() {
+                let prev = 47.0;
+                for (let i = 0; i < TOTAL_INFLUENCES; i++) {
+                    const tp = (Math.sin(i * 0.017) * 50 + 50) + (Math.random() * 12);
+                    const circ = 10 + (Math.cos(i * 0.023) * 40 + 40) + Math.random() * 5;
+                    const diff = tp - prev;
+                    const spin = Math.abs(Math.sin(tp * 0.1) * circ * 0.47 + diff * 0.15);
+
+                    influenceTeleport[i] = tp;
+                    influenceCirculation[i] = circ;
+                    influenceDiff[i] = diff;
+                    influenceSpin[i] = spin;
+                    prev = tp;
+                }
+            }
+
+            // --- UTILITAIRE TOAST ---
+            function showToast(message, type = 'info') {
+                const container = document.getElementById('toast-container');
+                const toast = document.createElement('div');
+                const colors = {
+                    info: 'border-cyan-400/50 bg-cyber-900/95 text-cyan-200',
+                    success: 'border-emerald-400/50 bg-cyber-900/95 text-emerald-200',
+                    warn: 'border-amber-400/50 bg-cyber-900/95 text-amber-200'
+                };
+                toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl border text-xs font-mono shadow-xl backdrop-blur-md transition-all duration-300 ${colors[type] || colors.info}`;
+                toast.textContent = message;
+                container.appendChild(toast);
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    toast.style.transform = 'translateY(8px)';
+                    setTimeout(() => toast.remove(), 300);
+                }, 3200);
+            }
+
+            // --- GESTION VIDÉO & SÉLECTION LOCALE ---
+            const videoEl = document.getElementById('main-video');
+            const fileInput = document.getElementById('video-file-input');
+            const sourceBadge = document.getElementById('video-source-badge');
+            const trackingCanvas = document.getElementById('tracking-canvas');
+            const fallbackCanvas = document.getElementById('fallback-canvas');
+            const viewport = document.getElementById('video-viewport');
+            const hudCoords = document.getElementById('hud-coords');
+
+            function markVideoReady(label) {
+                state.videoLoaded = true;
+                videoEl.classList.remove('opacity-0');
+                sourceBadge.textContent = `SOURCE : ${label}`;
+                sourceBadge.className = 'px-2.5 py-1 rounded-lg bg-black/70 border border-emerald-400/50 text-emerald-300 text-[11px] font-mono backdrop-blur-sm';
+            }
+
+            videoEl.addEventListener('loadeddata', () => {
+                markVideoReady('video_1.mp4 (boucle continue)');
+                videoEl.play().catch(() => {});
+            });
+
+            videoEl.addEventListener('error', () => {
+                state.videoLoaded = false;
+                videoEl.classList.add('opacity-0');
+                sourceBadge.textContent = 'SOURCE : Simulation visuelle active (chargez video_1.mp4)';
+            });
+
+            fileInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const url = URL.createObjectURL(file);
+                videoEl.src = url;
+                videoEl.load();
+                videoEl.play().catch(() => {});
+                markVideoReady(`${file.name} (local)`);
+                showToast(`Vidéo chargée : ${file.name}`, 'success');
+            });
+
+            // Sélecteur de styles de modélisation vidéo
+            const styleButtons = document.querySelectorAll('.style-btn');
+            styleButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const style = btn.dataset.style;
+                    videoEl.className = `absolute inset-0 w-full h-full object-contain z-10 transition-all duration-300 video-style-${style} ${state.videoLoaded ? '' : 'opacity-0'}`;
+                    fallbackCanvas.className = `absolute inset-0 w-full h-full object-cover z-0 video-style-${style}`;
+
+                    styleButtons.forEach((b) => {
+                        b.className = 'style-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-cyber-800 text-slate-300 hover:bg-cyber-700 border border-slate-700 transition';
+                    });
+                    btn.className = 'style-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/30 transition';
+                    showToast(`Style appliqué : ${btn.textContent}`, 'info');
+                });
+            });
+
+            // Bouton toggle tracking
+            const toggleTrackingBtn = document.getElementById('toggle-tracking-btn');
+            toggleTrackingBtn.addEventListener('click', () => {
+                state.trackingEnabled = !state.trackingEnabled;
+                toggleTrackingBtn.textContent = `Tracking : ${state.trackingEnabled ? 'ACTIF' : 'MASQUÉ'}`;
+                toggleTrackingBtn.className = state.trackingEnabled
+                    ? 'px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 text-xs font-medium transition active:scale-95'
+                    : 'px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-300 text-xs font-medium transition active:scale-95';
+            });
+
+            // --- REDIMENSIONNEMENT RESPONSIVE DES CANVAS ---
+            function resizeCanvases() {
+                const rect = viewport.getBoundingClientRect();
+                const w = Math.max(300, Math.floor(rect.width));
+                const h = Math.max(180, Math.floor(rect.height));
+                trackingCanvas.width = w;
+                trackingCanvas.height = h;
+                fallbackCanvas.width = w;
+                fallbackCanvas.height = h;
+            }
+            window.addEventListener('resize', resizeCanvases);
+            resizeCanvases();
+
+            // --- ANIMATION DE SECOURS (FLUX DE PASSEUR) & TRACKING DIRECT ---
+            const fCtx = fallbackCanvas.getContext('2d');
+            const tCtx = trackingCanvas.getContext('2d');
+
+            const nodes = Array.from({ length: 14 }, (_, i) => ({
+                phase: (i / 14) * Math.PI * 2,
+                radius: 0.14 + (i % 3) * 0.08,
+                speed: 0.6 + (i % 4) * 0.25
+            }));
+
+            function renderVisuals(timestamp) {
+                const t = timestamp * 0.001;
+                const w = trackingCanvas.width;
+                const h = trackingCanvas.height;
+
+                // 1. Canvas de secours animé si aucune vidéo n'est chargée
+                if (!state.videoLoaded) {
+                    const grad = fCtx.createRadialGradient(w * 0.5, h * 0.5, 20, w * 0.5, h * 0.5, w * 0.6);
+                    grad.addColorStop(0, '#0f2744');
+                    grad.addColorStop(0.55, '#071224');
+                    grad.addColorStop(1, '#02060d');
+                    fCtx.fillStyle = grad;
+                    fCtx.fillRect(0, 0, w, h);
+
+                    // Grille perspective quantique
+                    fCtx.strokeStyle = 'rgba(6, 182, 212, 0.15)';
+                    fCtx.lineWidth = 1;
+                    const step = 42;
+                    const offset = (t * 28) % step;
+                    for (let x = offset; x < w; x += step) {
+                        fCtx.beginPath();
+                        fCtx.moveTo(x, 0);
+                        fCtx.lineTo(x, h);
+                        fCtx.stroke();
+                    }
+                    for (let y = offset; y < h; y += step) {
+                        fCtx.beginPath();
+                        fCtx.moveTo(0, y);
+                        fCtx.lineTo(w, y);
+                        fCtx.stroke();
+                    }
+
+                    // Anneaux de portail de téléportation
+                    const cx = w * 0.5;
+                    const cy = h * 0.5;
+                    for (let r = 1; r <= 4; r++) {
+                        const rad = ((t * 40 + r * 60) % (Math.min(w, h) * 0.45));
+                        const alpha = 1 - rad / (Math.min(w, h) * 0.45);
+                        fCtx.strokeStyle = `rgba(139, 92, 246, ${alpha * 0.5})`;
+                        fCtx.lineWidth = 2;
+                        fCtx.beginPath();
+                        fCtx.arc(cx, cy, rad, 0, Math.PI * 2);
+                        fCtx.stroke();
+                    }
+                }
+
+                // 2. Calque de Tracking Direct
+                tCtx.clearRect(0, 0, w, h);
+                if (state.trackingEnabled) {
+                    const cx = w * 0.5 + Math.sin(t * 0.9) * (w * 0.08);
+                    const cy = h * 0.46 + Math.cos(t * 1.1) * (h * 0.06);
+                    const boxW = Math.min(w, h) * 0.34;
+                    const boxH = Math.min(w, h) * 0.44;
+
+                    // Mise à jour coordonnées HUD
+                    hudCoords.textContent = `X: ${cx.toFixed(1)} | Y: ${cy.toFixed(1)} | Z: ${(47 + Math.sin(t) * 2.4).toFixed(2)}`;
+
+                    // Cadre de réticule principal (coins HUD)
+                    tCtx.strokeStyle = 'rgba(6, 182, 212, 0.85)';
+                    tCtx.lineWidth = 2;
+                    const corner = 22;
+                    const x0 = cx - boxW / 2;
+                    const y0 = cy - boxH / 2;
+                    const x1 = cx + boxW / 2;
+                    const y1 = cy + boxH / 2;
+
+                    tCtx.beginPath();
+                    // Haut gauche
+                    tCtx.moveTo(x0, y0 + corner); tCtx.lineTo(x0, y0); tCtx.lineTo(x0 + corner, y0);
+                    // Haut droite
+                    tCtx.moveTo(x1 - corner, y0); tCtx.lineTo(x1, y0); tCtx.lineTo(x1, y0 + corner);
+                    // Bas gauche
+                    tCtx.moveTo(x0, y1 - corner); tCtx.lineTo(x0, y1); tCtx.lineTo(x0 + corner, y1);
+                    // Bas droite
+                    tCtx.moveTo(x1 - corner, y1); tCtx.lineTo(x1, y1); tCtx.lineTo(x1, y1 - corner);
+                    tCtx.stroke();
+
+                    // Nœuds faciaux/cinétiques simulés et lignes de matrice
+                    const pts = nodes.map((n) => ({
+                        x: cx + Math.cos(t * n.speed + n.phase) * boxW * n.radius * 2.2,
+                        y: cy + Math.sin(t * n.speed * 1.2 + n.phase) * boxH * n.radius * 2.0
+                    }));
+
+                    tCtx.strokeStyle = 'rgba(16, 185, 129, 0.35)';
+                    tCtx.lineWidth = 1;
+                    for (let i = 0; i < pts.length; i++) {
+                        const p1 = pts[i];
+                        const p2 = pts[(i + 1) % pts.length];
+                        tCtx.beginPath();
+                        tCtx.moveTo(p1.x, p1.y);
+                        tCtx.lineTo(p2.x, p2.y);
+                        tCtx.stroke();
+                    }
+
+                    pts.forEach((p, idx) => {
+                        tCtx.fillStyle = idx % 2 === 0 ? '#06b6d4' : '#10b981';
+                        tCtx.beginPath();
+                        tCtx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+                        tCtx.fill();
+                    });
+
+                    // Étiquette flottante
+                    tCtx.fillStyle = 'rgba(6, 182, 212, 0.9)';
+                    tCtx.font = '11px "JetBrains Mono", monospace';
+                    tCtx.fillText(`PASSAGE #${String((state.cycle % TOTAL_INFLUENCES) + 1).padStart(5, '0')} • LOCKED`, x0, y0 - 8);
+                }
+
+                requestAnimationFrame(renderVisuals);
+            }
+
+            // --- CALCUL MATRICE, SPIN & TEST SANS LATENCE ---
+            const matrixGridEl = document.getElementById('influence-matrix-grid');
+            const matrixGenIdEl = document.getElementById('matrix-gen-id');
+            const matrixSpinEl = document.getElementById('matrix-spin-value');
+            const headerSpinEl = document.getElementById('header-spin');
+            const headerLatencyEl = document.getElementById('header-latency');
+            const latencyBadgeEl = document.getElementById('latency-badge');
+            const latencyUsEl = document.getElementById('latency-us');
+            const latencyOpsEl = document.getElementById('latency-ops');
+            const latencyBarEl = document.getElementById('latency-bar');
+            const streamBodyEl = document.getElementById('influences-stream-body');
+            const cloudUidEl = document.getElementById('cloud-uid');
+            const cloudSpinTotalEl = document.getElementById('cloud-spin-total');
+            const cloudCombinedEl = document.getElementById('cloud-combined-count');
+
+            cloudUidEl.textContent = CLOUD_UID;
+
+            function runMatrixCycle() {
+                const start = performance.now();
+                state.cycle++;
+
+                // Calcul direct de la matrice d'influence 4x4 à partir des 70 000 influences
+                let spinSum = 0;
+                const baseIdx = Math.floor(Math.random() * (TOTAL_INFLUENCES - 16));
+                for (let i = 0; i < 16; i++) {
+                    const idx = baseIdx + i;
+                    const val = (influenceTeleport[idx] * 0.4 + influenceCirculation[idx] * 0.35 + influenceDiff[idx] * 0.25);
+                    state.currentMatrix[i] = val;
+                    spinSum += influenceSpin[idx];
+                }
+                const avgSpin = spinSum / 16;
+                state.cloudSpinTotal += avgSpin * 0.12;
+
+                const elapsedMs = Math.max(0.004, performance.now() - start);
+                state.lastLatencyMs = elapsedMs;
+
+                // Mise à jour DOM Matrice
+                matrixGenIdEl.textContent = `CYCLE #${state.cycle}`;
+                matrixGridEl.innerHTML = '';
+                for (let i = 0; i < 16; i++) {
+                    const v = state.currentMatrix[i];
+                    const cell = document.createElement('div');
+                    const highlight = v > 55 ? 'text-cyan-300 border-cyan-500/40 bg-cyan-500/10' : 'text-slate-300 border-slate-800 bg-cyber-900/70';
+                    cell.className = `py-1.5 rounded-md border ${highlight}`;
+                    cell.textContent = v.toFixed(1);
+                    matrixGridEl.appendChild(cell);
+                }
+
+                // Mise à jour Spin & Cloud
+                matrixSpinEl.textContent = avgSpin.toFixed(3);
+                headerSpinEl.textContent = avgSpin.toFixed(2);
+                cloudSpinTotalEl.textContent = state.cloudSpinTotal.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                cloudCombinedEl.textContent = state.combinedEntries.toLocaleString('fr-FR');
+
+                // Mise à jour Test sans latence
+                const us = (elapsedMs * 1000).toFixed(1);
+                const ops = Math.min(99999, Math.round(1000 / elapsedMs));
+                const stability = Math.max(96.0, Math.min(99.99, 100 - elapsedMs * 1.2)).toFixed(2);
+                headerLatencyEl.textContent = `${elapsedMs.toFixed(3)} ms`;
+                latencyBadgeEl.textContent = `${elapsedMs.toFixed(3)} ms`;
+                latencyUsEl.textContent = `${us} µs`;
+                latencyOpsEl.textContent = ops.toLocaleString('fr-FR');
+                latencyBarEl.style.width = `${stability}%`;
+
+                // Flux continu de 6 influences actives
+                let rowsHtml = '';
+                for (let r = 0; r < 6; r++) {
+                    const idx = (baseIdx + r * 7) % TOTAL_INFLUENCES;
+                    const diff = influenceDiff[idx];
+                    const diffClass = diff >= 0 ? 'text-emerald-400' : 'text-rose-400';
+                    rowsHtml += `
+                        <tr class="hover:bg-cyber-800/40 transition-colors">
+                            <td class="py-1.5 pr-2 text-cyan-300 font-semibold">#${String(idx + 1).padStart(5, '0')}</td>
+                            <td class="py-1.5 pr-2">${influenceTeleport[idx].toFixed(2)}</td>
+                            <td class="py-1.5 pr-2">${influenceCirculation[idx].toFixed(2)}</td>
+                            <td class="py-1.5 pr-2 ${diffClass}">${diff >= 0 ? '+' : ''}${diff.toFixed(2)}</td>
+                            <td class="py-1.5 text-right text-violet-300 font-semibold">${influenceSpin[idx].toFixed(2)}</td>
+                        </tr>
+                    `;
+                }
+                streamBodyEl.innerHTML = rowsHtml;
+            }
+
+            // --- INSPECTEUR PAR INDEX ---
+            const libSearchInput = document.getElementById('lib-search-input');
+            const libSearchBtn = document.getElementById('lib-search-btn');
+            const libInspectResult = document.getElementById('lib-inspect-result');
+
+            libSearchBtn.addEventListener('click', () => {
+                const raw = parseInt(libSearchInput.value, 10);
+                if (isNaN(raw) || raw < 1 || raw > TOTAL_INFLUENCES) {
+                    showToast('Veuillez saisir un index valide entre 1 et 70 000.', 'warn');
+                    return;
+                }
+                const idx = raw - 1;
+                libInspectResult.classList.remove('hidden');
+                libInspectResult.innerHTML = `
+                    <div><span class="text-slate-500">INDEX:</span> <span class="text-cyan-300 font-bold">#${String(raw).padStart(5, '0')}</span></div>
+                    <div><span class="text-slate-500">TÉLÉPORT.:</span> <span class="text-white">${influenceTeleport[idx].toFixed(3)}</span></div>
+                    <div><span class="text-slate-500">CIRCUL.:</span> <span class="text-white">${influenceCirculation[idx].toFixed(3)}</span></div>
+                    <div><span class="text-slate-500">DIFF. (Δ):</span> <span class="${influenceDiff[idx] >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${influenceDiff[idx].toFixed(3)}</span></div>
+                    <div><span class="text-slate-500">SPIN:</span> <span class="text-violet-300 font-bold">${influenceSpin[idx].toFixed(3)}</span></div>
+                `;
+            });
+
+            // --- SYSTÈME DE 77 000 SCOUTS INTERNATIONAUX ---
+            const scoutsOnlineEl = document.getElementById('scouts-online');
+            const scoutsOfflineEl = document.getElementById('scouts-offline');
+            const scoutsLogEl = document.getElementById('scouts-log');
+            const exchangeTotalCountEl = document.getElementById('exchange-total-count');
+
+            function runScoutExchange() {
+                // Variation réaliste du nombre de scouts connectés / déconnectés
+                const delta = Math.floor((Math.random() - 0.48) * 180);
+                state.scoutsOnline = Math.max(25000, Math.min(72000, state.scoutsOnline + delta));
+                const offline = TOTAL_SCOUTS - state.scoutsOnline;
+
+                scoutsOnlineEl.textContent = state.scoutsOnline.toLocaleString('fr-FR');
+                scoutsOfflineEl.textContent = offline.toLocaleString('fr-FR');
+
+                // Échange automatisé avec un scout international aléatoire
+                const scoutNum = Math.floor(1 + Math.random() * TOTAL_SCOUTS);
+                const country = COUNTRIES[Math.floor(Math.random() * COUNTRIES.length)];
+                const isOnline = Math.random() > 0.25;
+                const packets = Math.floor(5 + Math.random() * 45);
+                const spinExchanged = (Math.random() * 8.5 + 1.2).toFixed(2);
+                const nowStr = new Date().toLocaleTimeString('fr-FR');
+
+                state.exchangeCount++;
+                state.combinedEntries += packets;
+                exchangeTotalCountEl.textContent = `${state.exchangeCount} paquets`;
+
+                const entry = {
+                    time: nowStr,
+                    scoutId: `SCT-${country.code}-${String(scoutNum).padStart(5, '0')}`,
+                    country: country.name,
+                    status: isOnline ? 'CONNECTÉ' : 'SYNCHRO DIFFÉRÉE',
+                    packets,
+                    spin: Number(spinExchanged)
+                };
+                state.recentExchanges.unshift(entry);
+                if (state.recentExchanges.length > 50) state.recentExchanges.pop();
+
+                const row = document.createElement('div');
+                row.className = 'p-2 rounded-lg bg-cyber-900/80 border border-slate-800/80 flex items-center justify-between gap-2';
+                row.innerHTML = `
+                    <div class="truncate">
+                        <span class="text-cyan-300 font-semibold">${entry.scoutId}</span>
+                        <span class="text-slate-500">(${entry.country})</span>
+                        <div class="text-[10px] ${isOnline ? 'text-emerald-400' : 'text-amber-400'}">${entry.status} • +${entry.packets} inf.</div>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <div class="text-violet-300 font-bold">+${entry.spin} Sp</div>
+                        <div class="text-[9px] text-slate-500">${entry.time}</div>
+                    </div>
+                `;
+                scoutsLogEl.prepend(row);
+                while (scoutsLogEl.children.length > 25) {
+                    scoutsLogEl.removeChild(scoutsLogEl.lastChild);
+                }
+            }
+
+            // --- EXPORTS RÉELS (.JSON & .CSV) ---
+            function triggerDownload(filename, content, mimeType) {
+                const blob = new Blob([content], { type: mimeType });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+
+            document.getElementById('download-json-btn').addEventListener('click', () => {
+                const sample = [];
+                for (let i = 0; i < 200; i++) {
+                    sample.push({
+                        id: `#${String(i + 1).padStart(5, '0')}`,
+                        passageTeleportation: Number(influenceTeleport[i].toFixed(4)),
+                        circulation: Number(influenceCirculation[i].toFixed(4)),
+                        differentiel: Number(influenceDiff[i].toFixed(4)),
+                        spin: Number(influenceSpin[i].toFixed(4))
+                    });
+                }
+                const payload = {
+                    application: 'Les influences du passage bibliothèque 47',
+                    cloudAccount: {
+                        uid: CLOUD_UID,
+                        soldeTotalSpin: Number(state.cloudSpinTotal.toFixed(2)),
+                        entreesCombinees: state.combinedEntries,
+                        dateExport: new Date().toISOString()
+                    },
+                    latenceMs: state.lastLatencyMs,
+                    scouts: {
+                        total: TOTAL_SCOUTS,
+                        connectes: state.scoutsOnline,
+                        derniersEchanges: state.recentExchanges
+                    },
+                    matriceActuelle: Array.from(state.currentMatrix),
+                    echantillonBibliotheque: sample
+                };
+                const filename = `${CLOUD_UID}_influences_bibliotheque_47.json`;
+                triggerDownload(filename, JSON.stringify(payload, null, 2), 'application/json');
+                showToast(`Export JSON téléchargé : ${filename}`, 'success');
+            });
+
+            document.getElementById('download-csv-btn').addEventListener('click', () => {
+                const lines = ['ID,PassageTeleportation,Circulation,Differentiel,Spin'];
+                for (let i = 0; i < 1000; i++) {
+                    lines.push(`${String(i + 1).padStart(5, '0')},${influenceTeleport[i].toFixed(3)},${influenceCirculation[i].toFixed(3)},${influenceDiff[i].toFixed(3)},${influenceSpin[i].toFixed(3)}`);
+                }
+                const filename = `${CLOUD_UID}_influences_bibliotheque_47.csv`;
+                triggerDownload(filename, lines.join('\n'), 'text/csv;charset=utf-8;');
+                showToast(`Export CSV téléchargé : ${filename}`, 'success');
+            });
+
+            // --- DÉMARRAGE CONTINU ---
+            initInfluenceLibrary();
+            runMatrixCycle();
+            runScoutExchange();
+            requestAnimationFrame(renderVisuals);
+
+            setInterval(runMatrixCycle, 1200);
+            setInterval(runScoutExchange, 1800);
+        })();
+    </script>
+</body>
+</html>
